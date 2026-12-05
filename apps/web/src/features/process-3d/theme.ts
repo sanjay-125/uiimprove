@@ -44,10 +44,7 @@ const THEME_DEFAULTS = {
 } as const;
 
 function detectThemeMode(): 'dark' | 'light' {
-  if (typeof document !== 'undefined' && document.documentElement.classList.contains('light')) {
-    return 'light';
-  }
-  return 'dark';
+  return 'light';
 }
 
 function readCssVar(name: string, fallback: string): string {

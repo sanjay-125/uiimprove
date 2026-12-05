@@ -9,13 +9,11 @@ import {
   Sparkles,
   Cloud,
   CheckCircle2,
-  ShieldCheck,
   Terminal,
 } from 'lucide-react';
 
 interface BlueprintTrack {
   id: string;
-  code: string;
   label: string;
   title: string;
   endpoint: string;
@@ -29,51 +27,48 @@ interface BlueprintTrack {
 const tracks: BlueprintTrack[] = [
   {
     id: 'fullstack',
-    code: '01',
     label: 'Full-Stack',
-    title: 'Modular Type-Safe Web Platform',
+    title: 'Web Apps & Portals',
     endpoint: 'architecture://web-core',
     icon: Layers,
     href: '/services/full-stack-development',
-    ctaLabel: 'Explore Full-Stack Engineering',
+    ctaLabel: 'Full-Stack Service',
     layers: [
-      { stage: 'Edge & UI', detail: 'Next.js 15 App Router · React 19', badge: 'SSR / SSG' },
-      { stage: 'API Contracts', detail: 'NestJS Modular Monolith · Zod', badge: 'Type-Safe' },
-      { stage: 'Persistence', detail: 'PostgreSQL 16 · Prisma · Redis', badge: 'ACID' },
+      { stage: 'Frontend', detail: 'Next.js 15 · React 19', badge: 'SSR / SSG' },
+      { stage: 'Backend', detail: 'NestJS · Zod Contracts', badge: 'Type-Safe' },
+      { stage: 'Database', detail: 'PostgreSQL · Prisma · Redis', badge: 'ACID' },
     ],
-    guarantees: ['Strict TypeScript', 'WCAG 2.2 AA', '100% IP Ownership'],
+    guarantees: ['Strict TypeScript', 'WCAG 2.2 AA', '100% Ownership'],
   },
   {
     id: 'rag',
-    code: '02',
     label: 'RAG AI',
-    title: 'Private Hybrid Retrieval Engine',
+    title: 'Private AI Search',
     endpoint: 'pipeline://strideflow-rag',
     icon: Sparkles,
     href: '/services/genai-agentic-ai',
-    ctaLabel: 'Explore GenAI & Agentic AI',
+    ctaLabel: 'GenAI & Agents',
     layers: [
-      { stage: 'Ingestion', detail: 'PDF, Markdown & OpenAPI Chunking', badge: 'Indexed' },
-      { stage: 'Hybrid Search', detail: 'pgvector Dense + BM25 Fusion', badge: 'RRF' },
-      { stage: 'Guardrails', detail: 'Sentence Citations · Local LLM', badge: 'Zero Leak' },
+      { stage: 'Ingestion', detail: 'PDF, Markdown & API Docs', badge: 'Indexed' },
+      { stage: 'Search', detail: 'pgvector + BM25 Hybrid', badge: 'RRF' },
+      { stage: 'Guardrails', detail: 'Verified Citations · Local LLM', badge: 'Private' },
     ],
-    guarantees: ['Verifiable Citations', 'Zod Output Schemas', 'On-Prem Ready'],
+    guarantees: ['Source Citations', 'Zod Guardrails', 'On-Prem Ready'],
   },
   {
     id: 'infra',
-    code: '03',
     label: 'Cloud Infra',
-    title: 'Reproducible Production Topology',
+    title: 'Managed Hosting Stack',
     endpoint: 'infra://caddy-observability',
     icon: Cloud,
     href: '/services/cloud-deployment-integrations',
-    ctaLabel: 'Explore Cloud & Infrastructure',
+    ctaLabel: 'Cloud & DevOps',
     layers: [
-      { stage: 'Ingress', detail: 'Caddy Reverse Proxy · Auto TLS', badge: 'HTTP/3' },
-      { stage: 'Runtime', detail: 'Docker Compose · Least-Privilege', badge: 'Isolated' },
-      { stage: 'Telemetry', detail: 'Prometheus · Grafana · Loki Logs', badge: 'Alerted' },
+      { stage: 'Proxy', detail: 'Caddy · Automatic TLS', badge: 'HTTP/3' },
+      { stage: 'Containers', detail: 'Docker Compose Topology', badge: 'Portable' },
+      { stage: 'Monitoring', detail: 'Prometheus · Grafana · Loki', badge: 'Alerts' },
     ],
-    guarantees: ['Automated Backups', 'Zero Lock-In', 'CI/CD Hardened'],
+    guarantees: ['Daily Backups', 'Zero Lock-In', 'CI/CD Ready'],
   },
 ];
 
@@ -84,15 +79,9 @@ export const HeroArchitecturePanel: React.FC = () => {
 
   return (
     <div className="relative w-full">
-      {/* Subtle ambient glow behind panel */}
-      <div
-        className="absolute -inset-3 rounded-3xl bg-primary/10 blur-2xl opacity-60 pointer-events-none"
-        aria-hidden="true"
-      />
-
-      <div className="relative rounded-2xl border border-border bg-surface/95 backdrop-blur-md shadow-[inset_0_1px_0_0_rgb(var(--text-rgb)/0.06),var(--shadow-lg)] overflow-hidden">
-        {/* Window Chrome Bar */}
-        <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-border bg-bg-subtle/75">
+      <div className="relative rounded-2xl border border-border bg-surface shadow-[0_12px_32px_-8px_rgba(10,10,11,0.09)] overflow-hidden">
+        {/* Top Bar */}
+        <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-border bg-bg-subtle">
           <div className="flex items-center gap-2 min-w-0">
             <Terminal className="w-3.5 h-3.5 text-primary shrink-0" />
             <span className="text-[11px] font-mono text-text-muted truncate">
@@ -101,13 +90,13 @@ export const HeroArchitecturePanel: React.FC = () => {
           </div>
           <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-success/10 border border-success/25 text-[10px] font-mono text-success shrink-0">
             <span className="w-1.5 h-1.5 rounded-full bg-success" />
-            <span>Production Spec</span>
+            <span>Ready</span>
           </span>
         </div>
 
-        {/* Interactive Track Switcher */}
+        {/* Track Switcher */}
         <div
-          className="grid grid-cols-3 gap-1 p-1.5 border-b border-border bg-bg/40"
+          className="grid grid-cols-3 gap-1 p-1.5 border-b border-border bg-bg-subtle/50"
           role="tablist"
           aria-label="Engineering architecture tracks"
         >
@@ -125,7 +114,7 @@ export const HeroArchitecturePanel: React.FC = () => {
                   'flex items-center justify-center gap-1.5 px-2 sm:px-2.5 py-2 rounded-lg text-[11px] sm:text-xs font-mono transition-all duration-150 touch-manipulation whitespace-nowrap',
                   isSelected
                     ? 'bg-surface text-text border border-border shadow-xs font-semibold'
-                    : 'text-text-subtle hover:text-text hover:bg-surface/50 border border-transparent'
+                    : 'text-text-subtle hover:text-text hover:bg-surface/60 border border-transparent'
                 )}
               >
                 <Icon className={cn('hidden sm:block w-3.5 h-3.5 shrink-0', isSelected ? 'text-primary' : 'text-text-subtle')} />
@@ -135,35 +124,29 @@ export const HeroArchitecturePanel: React.FC = () => {
           })}
         </div>
 
-        {/* Active Architecture Body */}
-        <div className="p-5 sm:p-6 space-y-5">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <div className="text-[11px] font-mono uppercase tracking-wider text-primary font-semibold">
-                Blueprint {active.code}
-              </div>
-              <h2 className="text-base sm:text-lg font-bold text-text mt-0.5 tracking-tight">
-                {active.title}
-              </h2>
-            </div>
-            <div className="w-9 h-9 rounded-xl bg-primary/10 border border-primary/25 text-primary flex items-center justify-center shrink-0">
+        {/* Body */}
+        <div className="p-5 sm:p-6 space-y-4">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="text-base sm:text-lg font-bold text-text tracking-tight">
+              {active.title}
+            </h2>
+            <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/25 text-primary flex items-center justify-center shrink-0">
               <ActiveIcon className="w-4 h-4" />
             </div>
           </div>
 
-          {/* 3-Layer Stack Pipeline */}
-          <div className="space-y-2.5">
+          <div className="space-y-2">
             {active.layers.map((layer, idx) => (
               <div
                 key={layer.stage}
-                className="flex items-center justify-between gap-3 p-3 rounded-xl bg-bg-subtle/75 border border-border/90"
+                className="flex items-center justify-between gap-3 p-2.5 sm:p-3 rounded-xl bg-bg-subtle/75 border border-border"
               >
-                <div className="flex items-center gap-3 min-w-0">
+                <div className="flex items-center gap-2.5 min-w-0">
                   <span className="w-6 h-6 rounded-md bg-surface border border-border font-mono text-[11px] text-primary font-semibold flex items-center justify-center shrink-0">
                     0{idx + 1}
                   </span>
                   <div className="min-w-0">
-                    <div className="text-[11px] font-mono uppercase tracking-wider text-text-subtle">
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-text-subtle">
                       {layer.stage}
                     </div>
                     <div className="text-xs sm:text-[13px] font-medium text-text truncate">
@@ -178,12 +161,11 @@ export const HeroArchitecturePanel: React.FC = () => {
             ))}
           </div>
 
-          {/* Guarantees */}
-          <div className="flex flex-wrap items-center gap-2 pt-1">
+          <div className="flex flex-wrap items-center gap-1.5 pt-1">
             {active.guarantees.map((item) => (
               <span
                 key={item}
-                className="inline-flex items-center gap-1.5 text-[11px] font-mono text-text-muted px-2.5 py-1 rounded-full bg-bg/70 border border-border"
+                className="inline-flex items-center gap-1 text-[11px] font-mono text-text-muted px-2.5 py-1 rounded-full bg-bg-subtle border border-border"
               >
                 <CheckCircle2 className="w-3 h-3 text-success shrink-0" />
                 <span>{item}</span>
@@ -191,12 +173,7 @@ export const HeroArchitecturePanel: React.FC = () => {
             ))}
           </div>
 
-          {/* Footer Link */}
-          <div className="pt-3 border-t border-border flex items-center justify-between gap-3">
-            <div className="flex items-center gap-1.5 text-[11px] font-mono text-text-subtle">
-              <ShieldCheck className="w-3.5 h-3.5 text-primary shrink-0" />
-              <span>Open Standards</span>
-            </div>
+          <div className="pt-2.5 border-t border-border flex items-center justify-end">
             <TransitionLink
               href={active.href}
               className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:text-primary-hover transition-colors group"

@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Logo, buttonVariants, cn } from '@ps/ui';
 import { TransitionLink } from '@/features/experience/TransitionLink';
-import { ThemeToggle } from '@/features/theme/ThemeToggle';
 import { ChevronDown, Menu, X, ArrowRight, Layers, Cpu, Sparkles, Globe, Cloud, Lock } from 'lucide-react';
 
 const serviceLinks = [
@@ -234,7 +233,6 @@ export const Header: React.FC = () => {
 
         {/* Right Actions */}
         <div className="hidden md:flex items-center gap-2 shrink-0">
-          <ThemeToggle className="lg:min-w-0 lg:min-h-0 lg:h-9 lg:w-9 lg:px-0" />
           <Link
             href="/admin"
             title="Employee & Admin Portal (Alt+A)"
@@ -255,7 +253,6 @@ export const Header: React.FC = () => {
 
         {/* Mobile Actions */}
         <div className="flex md:hidden items-center gap-2">
-          <ThemeToggle />
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

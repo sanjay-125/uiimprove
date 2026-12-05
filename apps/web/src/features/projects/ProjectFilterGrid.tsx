@@ -123,12 +123,12 @@ export const ProjectFilterGrid: React.FC<Props> = ({ projects }) => {
                 {project.title}
               </h3>
 
-              <p className="text-sm text-text-muted leading-relaxed line-clamp-3">
+              <p className="text-sm text-text-muted leading-relaxed line-clamp-2">
                 {project.summary}
               </p>
 
               <div className="flex flex-wrap gap-1.5 pt-1">
-                {project.technologies.slice(0, 5).map((t) => (
+                {project.technologies.slice(0, 3).map((t) => (
                   <span
                     key={t}
                     className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-bg-subtle border border-border text-text-muted"

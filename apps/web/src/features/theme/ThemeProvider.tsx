@@ -5,16 +5,14 @@ import React, {
   useCallback,
   useContext,
   useEffect,
-  useRef,
   useState,
 } from 'react';
-import { runVenomTransition } from './venom/runVenomTransition';
 
 export type ThemeMode = 'dark' | 'light';
 
 export const THEME_STORAGE_KEY = 'ps-theme';
 export const THEME_COLORS: Record<ThemeMode, string> = {
-  dark: '#0B0C0E',
+  dark: '#FFFFFF',
   light: '#FFFFFF',
 };
 
@@ -37,13 +35,13 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-export function applyThemeToDocument(mode: ThemeMode): void {
+export function applyThemeToDocument(_mode: ThemeMode = 'light'): void {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
-  root.classList.remove('dark', 'light');
-  root.classList.add(mode);
-  root.dataset.theme = mode;
-  root.style.colorScheme = mode;
+  root.classList.remove('dark');
+  root.classList.add('light');
+  root.dataset.theme = 'light';
+  root.style.colorScheme = 'light';
 
   let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (!meta) {
@@ -51,92 +49,39 @@ export function applyThemeToDocument(mode: ThemeMode): void {
     meta.name = 'theme-color';
     document.head.appendChild(meta);
   }
-  meta.content = THEME_COLORS[mode];
-}
-
-function clearStoredTheme(): void {
-  try {
-    window.localStorage.removeItem(THEME_STORAGE_KEY);
-  } catch {
-    // Private browsing or storage disabled
-  }
+  meta.content = THEME_COLORS.light;
 }
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Default strictly to 'dark' on initial load; light mode is optional per visit
-  const [theme, setThemeState] = useState<ThemeMode>('dark');
-  const [isTransitioning, setIsTransitioning] = useState(false);
-
-  const themeRef = useRef<ThemeMode>('dark');
-  const transitioningRef = useRef(false);
-  const runnerRef = useRef<ThemeTransitionRunner | null>(null);
+  const [theme] = useState<ThemeMode>('light');
 
   useEffect(() => {
-    clearStoredTheme();
-    themeRef.current = 'dark';
-    setThemeState('dark');
-    applyThemeToDocument('dark');
-
-    runnerRef.current = runVenomTransition;
-    return () => {
-      runnerRef.current = null;
-    };
-  }, []);
-
-  const registerTransitionRunner = useCallback((runner: ThemeTransitionRunner | null) => {
-    runnerRef.current = runner;
-  }, []);
-
-  const setTheme = useCallback((next: ThemeMode) => {
-    const current = themeRef.current;
-    if (next === current || transitioningRef.current) return;
-
-    const commitTheme = () => {
-      themeRef.current = next;
-      setThemeState(next);
-      applyThemeToDocument(next);
-    };
-
-    const reducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const runner = runnerRef.current;
-    if (!runner || reducedMotion) {
-      commitTheme();
-      return;
+    try {
+      window.localStorage.removeItem(THEME_STORAGE_KEY);
+    } catch {
+      // Ignore storage failures
     }
-
-    transitioningRef.current = true;
-    setIsTransitioning(true);
-
-    runner({
-      from: current,
-      to: next,
-      applyTheme: commitTheme,
-      reducedMotion,
-    })
-      .catch(() => {
-        commitTheme();
-      })
-      .finally(() => {
-        transitioningRef.current = false;
-        setIsTransitioning(false);
-      });
+    applyThemeToDocument('light');
   }, []);
 
-  const toggleTheme = useCallback(() => {
-    setTheme(themeRef.current === 'dark' ? 'light' : 'dark');
-  }, [setTheme]);
+  const noopSetTheme = useCallback((_next: ThemeMode) => {
+    applyThemeToDocument('light');
+  }, []);
+
+  const noopToggle = useCallback(() => {
+    applyThemeToDocument('light');
+  }, []);
+
+  const noopRegister = useCallback((_runner: ThemeTransitionRunner | null) => {}, []);
 
   return (
     <ThemeContext.Provider
       value={{
         theme,
-        setTheme,
-        toggleTheme,
-        isTransitioning,
-        registerTransitionRunner,
+        setTheme: noopSetTheme,
+        toggleTheme: noopToggle,
+        isTransitioning: false,
+        registerTransitionRunner: noopRegister,
       }}
     >
       {children}

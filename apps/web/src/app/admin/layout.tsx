@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Logo } from '@ps/ui';
 import { AdminApiStatus } from '@/components/AdminApiStatus';
-import { ThemeToggle } from '@/features/theme/ThemeToggle';
 import {
   Inbox,
   FolderKanban,
@@ -42,7 +41,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
         <div className="flex items-center gap-2.5 sm:gap-3 text-xs">
           <AdminApiStatus variant="badge" />
-          <ThemeToggle className="lg:min-w-0 lg:min-h-0 lg:h-9 lg:w-9 lg:px-0" />
           <div className="h-3.5 w-px bg-border hidden sm:block" />
           <Link
             href="/"

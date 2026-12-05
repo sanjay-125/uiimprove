@@ -84,34 +84,31 @@ export default function HowWeWorkPage() {
       </section>
 
       {/* 3. Frequently Asked Questions */}
-      <section className="py-16 sm:py-20 bg-bg">
+      <section className="py-14 sm:py-16 bg-bg">
         <Container size="narrow">
           <SectionHeading
             eyebrow={faqsSection.eyebrow}
             title={faqsSection.title}
-            description={faqsSection.description}
+            description="Key answers on pricing, timelines, ownership, and support."
           />
 
-          <div className="space-y-4">
+          <div className="space-y-3.5">
             {faqsSection.items.map((faq, idx) => (
-              <Card
+              <details
                 key={faq.question}
-                hoverEffect={false}
-                className="p-6 sm:p-7 space-y-2.5"
+                className="group rounded-2xl border border-border bg-surface p-5 sm:p-6 shadow-xs open:shadow-sm transition-shadow"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="text-xs font-mono text-primary uppercase tracking-wider font-semibold">
-                    Topic: {faq.topic}
-                  </div>
-                  <span className="text-xs font-mono text-text-subtle">Q0{idx + 1}</span>
-                </div>
-                <h3 className="text-base sm:text-lg font-bold text-text">
-                  {faq.question}
-                </h3>
-                <p className="text-[15px] text-text-muted leading-relaxed pt-0.5">
+                <summary className="list-none cursor-pointer flex items-center justify-between gap-4 font-bold text-text text-base">
+                  <span className="flex items-center gap-2.5">
+                    <span className="text-xs font-mono text-primary">Q0{idx + 1}</span>
+                    <span>{faq.question}</span>
+                  </span>
+                  <span className="text-xs font-mono text-text-subtle group-open:rotate-45 transition-transform select-none">+</span>
+                </summary>
+                <p className="text-sm text-text-muted leading-relaxed pt-3 mt-3 border-t border-border/70">
                   {faq.answerMd}
                 </p>
-              </Card>
+              </details>
             ))}
           </div>
 
