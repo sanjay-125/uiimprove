@@ -29,6 +29,7 @@ Thumbs.db
 
 # Turborepo cache
 .turbo/
+.vercel/
 
 # Coverage
 coverage/
@@ -37,3 +38,4 @@ coverage/
 # IDE
 .vscode/
 .idea/
+.vercel
