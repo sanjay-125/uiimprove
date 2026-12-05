@@ -1,7 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { Container, Card, SectionHeading } from '@ps/ui';
+import { Container, Card, SectionHeading, buttonVariants } from '@ps/ui';
 import { companyOverview, teamMembersData } from '@ps/content';
+import { TransitionLink } from '@/features/experience/TransitionLink';
 import {
   Target,
   Compass,
@@ -12,6 +13,7 @@ import {
   Lock,
   Sparkles,
   Code2,
+  ArrowRight,
 } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -24,20 +26,20 @@ export default function AboutPage() {
   const valueIcons = [HeartHandshake, Target, Compass, Zap, Lock];
 
   return (
-    <div className="flex flex-col gap-20 sm:gap-28 py-12 sm:py-20 overflow-x-clip relative">
+    <div className="flex flex-col gap-20 sm:gap-24 py-12 sm:py-20 overflow-x-clip relative">
       {/* 1. HERO HEADER */}
-      <section>
+      <section className="relative">
         <Container size="narrow">
           <div className="text-center space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-surface border border-border text-primary shadow-sm">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-primary/10 border border-primary/20 text-primary shadow-xs">
               <Sparkles className="w-3.5 h-3.5 text-primary" />
-              <span>Our Identity & Purpose</span>
+              <span>Our Identity &amp; Purpose</span>
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-text leading-[1.1]">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-text leading-[1.08]">
               Building Technology{' '}
-              <span className="text-primary">With Purpose & Craftsmanship.</span>
+              <span className="text-primary">With Purpose &amp; Craftsmanship.</span>
             </h1>
-            <p className="text-[15px] sm:text-lg text-text-muted leading-relaxed max-w-2xl mx-auto pt-2">
+            <p className="text-[15px] sm:text-lg text-text-muted leading-relaxed max-w-2xl mx-auto pt-1">
               PinnacleStride is an independent, remote-first product engineering startup. We engineer our own software tools while partnering with ambitious businesses to architect custom, high-resilience digital systems.
             </p>
           </div>
@@ -48,7 +50,7 @@ export default function AboutPage() {
       <section>
         <Container>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 sm:p-8 rounded-2xl bg-surface/85 backdrop-blur-md border border-border hover:border-primary/50 transition-all duration-200 space-y-3.5 shadow-sm">
+            <Card hoverEffect={false} className="p-6 sm:p-8 space-y-3.5">
               <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/25 text-primary flex items-center justify-center">
                 <Code2 className="w-5 h-5" />
               </div>
@@ -56,9 +58,9 @@ export default function AboutPage() {
               <p className="text-[15px] text-text-muted leading-relaxed">
                 A tight-knit team of full-stack engineers and product architects. We believe that software should be built with strict type safety, open standards, and zero vendor lock-in.
               </p>
-            </div>
+            </Card>
 
-            <div className="p-6 sm:p-8 rounded-2xl bg-surface/85 backdrop-blur-md border border-border hover:border-primary/50 transition-all duration-200 space-y-3.5 shadow-sm">
+            <Card hoverEffect={false} className="p-6 sm:p-8 space-y-3.5">
               <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/25 text-primary flex items-center justify-center">
                 <Target className="w-5 h-5" />
               </div>
@@ -66,9 +68,9 @@ export default function AboutPage() {
               <p className="text-[15px] text-text-muted leading-relaxed">
                 To replace bloated, fragile web systems with fast, deterministic applications and grounded AI tools that solve real operational bottlenecks for teams and users.
               </p>
-            </div>
+            </Card>
 
-            <div className="p-6 sm:p-8 rounded-2xl bg-surface/85 backdrop-blur-md border border-border hover:border-primary/50 transition-all duration-200 space-y-3.5 shadow-sm">
+            <Card hoverEffect={false} className="p-6 sm:p-8 space-y-3.5">
               <div className="w-10 h-10 rounded-xl bg-success/10 border border-success/25 text-success flex items-center justify-center">
                 <ShieldCheck className="w-5 h-5" />
               </div>
@@ -76,7 +78,7 @@ export default function AboutPage() {
               <p className="text-[15px] text-text-muted leading-relaxed">
                 Honest technical scoping, continuous integration testing, and measurable delivery milestones. We don&apos;t overpromise or deploy unverified technology.
               </p>
-            </div>
+            </Card>
           </div>
         </Container>
       </section>
@@ -85,7 +87,7 @@ export default function AboutPage() {
       <section className="relative">
         <Container>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-8 sm:p-10 rounded-2xl bg-surface/85 backdrop-blur-md border border-border space-y-4 shadow-sm">
+            <Card hoverEffect={false} className="p-8 sm:p-10 space-y-4">
               <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/25 text-primary flex items-center justify-center">
                 <Compass className="w-5 h-5" />
               </div>
@@ -95,9 +97,9 @@ export default function AboutPage() {
               <p className="text-[15px] text-text-muted leading-relaxed">
                 {companyOverview.vision}
               </p>
-            </div>
+            </Card>
 
-            <div className="p-8 sm:p-10 rounded-2xl bg-surface/85 backdrop-blur-md border border-border space-y-4 shadow-sm">
+            <Card hoverEffect={false} className="p-8 sm:p-10 space-y-4">
               <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/25 text-primary flex items-center justify-center">
                 <Target className="w-5 h-5" />
               </div>
@@ -107,13 +109,13 @@ export default function AboutPage() {
               <p className="text-[15px] text-text-muted leading-relaxed">
                 {companyOverview.mission}
               </p>
-            </div>
+            </Card>
           </div>
         </Container>
       </section>
 
       {/* 4. FIVE CORE VALUES */}
-      <section className="bg-bg-subtle/60 backdrop-blur-[2px] py-16 sm:py-20 border-y border-border relative">
+      <section className="bg-bg-subtle/70 py-16 sm:py-20 border-y border-border relative">
         <Container>
           <SectionHeading
             eyebrow="Non-Negotiable Principles"
@@ -125,12 +127,16 @@ export default function AboutPage() {
             {companyOverview.values.map((v, i) => {
               const Icon = valueIcons[i % valueIcons.length]!;
               return (
-                <div
+                <Card
                   key={v.title}
-                  className="p-6 rounded-2xl bg-surface border border-border hover:border-primary/50 transition-all duration-200 space-y-3 shadow-xs"
+                  hoverEffect={false}
+                  className="p-6 space-y-3"
                 >
-                  <div className="w-9 h-9 rounded-lg bg-primary/10 border border-primary/25 text-primary flex items-center justify-center">
-                    <Icon className="w-4 h-4" />
+                  <div className="flex items-center justify-between">
+                    <div className="w-9 h-9 rounded-lg bg-primary/10 border border-primary/25 text-primary flex items-center justify-center">
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <span className="text-xs font-mono text-text-subtle">0{i + 1}</span>
                   </div>
                   <h3 className="font-bold text-base text-text">
                     {v.title}
@@ -138,13 +144,19 @@ export default function AboutPage() {
                   <p className="text-sm text-text-muted leading-relaxed">
                     {v.description}
                   </p>
-                </div>
+                </Card>
               );
             })}
 
-            <div className="p-6 rounded-2xl bg-surface border border-border hover:border-primary/50 transition-all duration-200 space-y-3 shadow-xs">
-              <div className="w-9 h-9 rounded-lg bg-primary/10 border border-primary/25 text-primary flex items-center justify-center">
-                <Globe2 className="w-4 h-4" />
+            <Card
+              hoverEffect={false}
+              className="p-6 space-y-3"
+            >
+              <div className="flex items-center justify-between">
+                <div className="w-9 h-9 rounded-lg bg-primary/10 border border-primary/25 text-primary flex items-center justify-center">
+                  <Globe2 className="w-4 h-4" />
+                </div>
+                <span className="text-xs font-mono text-text-subtle">06</span>
               </div>
               <h3 className="font-bold text-base text-text">
                 Remote-First Discipline
@@ -152,13 +164,13 @@ export default function AboutPage() {
               <p className="text-sm text-text-muted leading-relaxed">
                 {companyOverview.remoteFirstStatement}
               </p>
-            </div>
+            </Card>
           </div>
         </Container>
       </section>
 
       {/* 5. TEAM SECTION */}
-      <section id="team">
+      <section id="team" className="scroll-mt-24">
         <Container>
           <SectionHeading
             eyebrow="Leadership & Engineers"
@@ -168,9 +180,9 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {teamMembersData.map((member) => (
-              <Card key={member.fullName} className="flex flex-col justify-between p-6 rounded-2xl bg-surface">
+              <Card key={member.fullName} className="flex flex-col justify-between p-6">
                 <div className="space-y-3.5">
-                  <div className="w-12 h-12 rounded-xl bg-bg border border-primary/35 text-text flex items-center justify-center font-mono font-bold text-sm">
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/30 text-primary flex items-center justify-center font-mono font-bold text-sm">
                     {member.fullName
                       .split(' ')
                       .map((n) => n[0])
@@ -192,14 +204,14 @@ export default function AboutPage() {
                 </div>
 
                 <div className="pt-4 mt-4 border-t border-border space-y-2">
-                  <div className="text-xs font-mono uppercase tracking-wider text-text-subtle font-semibold">
-                    Core Focus:
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-text-subtle font-semibold">
+                    Core Focus
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {member.interests.slice(0, 3).map((item) => (
                       <span
                         key={item}
-                        className="text-xs font-mono px-2 py-0.5 rounded bg-bg border border-border text-text-subtle"
+                        className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-bg-subtle border border-border text-text-muted"
                       >
                         {item}
                       </span>
@@ -209,6 +221,33 @@ export default function AboutPage() {
               </Card>
             ))}
           </div>
+
+          {/* Bottom Navigation CTA */}
+          <Card hoverEffect={false} className="mt-12 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <h3 className="text-base sm:text-lg font-bold text-text">
+                Want to see how we take ideas from scoping to production?
+              </h3>
+              <p className="text-sm text-text-muted mt-0.5">
+                Walk through our 5-stage delivery pipeline or reach out to discuss your project.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <TransitionLink
+                href="/how-we-work"
+                className={buttonVariants({ size: 'sm', variant: 'secondary' })}
+              >
+                <span>Our Process</span>
+              </TransitionLink>
+              <TransitionLink
+                href="/contact"
+                className={buttonVariants({ size: 'sm', variant: 'cosmic' })}
+              >
+                <span>Start a Project</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </TransitionLink>
+            </div>
+          </Card>
         </Container>
       </section>
     </div>

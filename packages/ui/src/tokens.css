@@ -56,6 +56,9 @@
   --shadow-lg: 0 16px 36px -6px rgba(0, 0, 0, 0.75);
 
   --card-border: 1px solid var(--border);
+  --surface-elevated: #161920;
+  --border-strong: #2E3440;
+  --primary-glow: rgba(76, 125, 255, 0.16);
   --glass-bg: rgba(18, 20, 24, 0.88);
   --glass-border: rgba(35, 39, 46, 0.95);
 }
@@ -107,6 +110,9 @@
   --shadow-lg: 0 16px 36px -6px rgba(10, 10, 11, 0.14), 0 4px 12px -4px rgba(10, 10, 11, 0.06);
 
   --card-border: 1px solid var(--border);
+  --surface-elevated: #FAFAFB;
+  --border-strong: #D4D4D8;
+  --primary-glow: rgba(215, 25, 31, 0.10);
   --glass-bg: rgba(255, 255, 255, 0.88);
   --glass-border: rgba(228, 228, 231, 0.95);
 }

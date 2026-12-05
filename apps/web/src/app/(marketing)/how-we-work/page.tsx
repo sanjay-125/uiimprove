@@ -45,7 +45,7 @@ export default function HowWeWorkPage() {
       <ProcessFlythrough content={processContent} />
 
       {/* 2. Delivery Model & Code Ownership Commitments */}
-      <section className="bg-bg-subtle/60 backdrop-blur-[2px] py-16 sm:py-20 border-y border-border relative">
+      <section className="bg-bg-subtle/75 py-16 sm:py-20 border-y border-border relative">
         <Container>
           <SectionHeading
             eyebrow={principlesSection.eyebrow}
@@ -54,19 +54,23 @@ export default function HowWeWorkPage() {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {principlesSection.items.map((item) => {
+            {principlesSection.items.map((item, idx) => {
               const Icon = principleIcon[item.iconKey];
               return (
                 <Card
                   key={item.id}
-                  className="space-y-3 p-6 rounded-2xl bg-surface"
+                  hoverEffect={false}
+                  className="space-y-3.5 p-6 sm:p-7"
                 >
-                  <div
-                    className={`w-10 h-10 rounded-xl border flex items-center justify-center ${
-                      principleToneClass[item.accentTone]
-                    }`}
-                  >
-                    <Icon className="w-5 h-5" />
+                  <div className="flex items-center justify-between">
+                    <div
+                      className={`w-10 h-10 rounded-xl border flex items-center justify-center ${
+                        principleToneClass[item.accentTone]
+                      }`}
+                    >
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className="text-xs font-mono text-text-subtle">0{idx + 1}</span>
                   </div>
                   <h3 className="text-base font-bold text-text">{item.title}</h3>
                   <p className="text-[15px] text-text-muted leading-relaxed">
@@ -80,7 +84,7 @@ export default function HowWeWorkPage() {
       </section>
 
       {/* 3. Frequently Asked Questions */}
-      <section className="py-16 sm:py-20 bg-bg/60 backdrop-blur-[2px]">
+      <section className="py-16 sm:py-20 bg-bg">
         <Container size="narrow">
           <SectionHeading
             eyebrow={faqsSection.eyebrow}
@@ -89,21 +93,25 @@ export default function HowWeWorkPage() {
           />
 
           <div className="space-y-4">
-            {faqsSection.items.map((faq) => (
-              <div
+            {faqsSection.items.map((faq, idx) => (
+              <Card
                 key={faq.question}
-                className="p-6 rounded-2xl bg-surface border border-border space-y-2 shadow-sm"
+                hoverEffect={false}
+                className="p-6 sm:p-7 space-y-2.5"
               >
-                <div className="text-xs font-mono text-primary uppercase tracking-wider font-semibold">
-                  Topic: {faq.topic}
+                <div className="flex items-center justify-between gap-2">
+                  <div className="text-xs font-mono text-primary uppercase tracking-wider font-semibold">
+                    Topic: {faq.topic}
+                  </div>
+                  <span className="text-xs font-mono text-text-subtle">Q0{idx + 1}</span>
                 </div>
-                <h3 className="text-base font-bold text-text">
+                <h3 className="text-base sm:text-lg font-bold text-text">
                   {faq.question}
                 </h3>
                 <p className="text-[15px] text-text-muted leading-relaxed pt-0.5">
                   {faq.answerMd}
                 </p>
-              </div>
+              </Card>
             ))}
           </div>
 
@@ -112,8 +120,8 @@ export default function HowWeWorkPage() {
               href={cta.href}
               className={buttonVariants({ size: 'lg', variant: 'cosmic' })}
             >
-              {cta.label}
-              <ArrowRight className="w-4 h-4 ml-1.5" />
+              <span>{cta.label}</span>
+              <ArrowRight className="w-4 h-4" />
             </TransitionLink>
           </div>
         </Container>

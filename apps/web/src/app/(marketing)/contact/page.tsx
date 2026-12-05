@@ -1,6 +1,6 @@
 import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
-import { Container } from '@ps/ui';
+import { Container, Card } from '@ps/ui';
 import { ContactForm } from '@/features/contact/ContactForm';
 import {
   ShieldCheck,
@@ -48,19 +48,19 @@ export default function ContactPage() {
   ];
 
   return (
-    <div className="py-12 sm:py-20 space-y-16 relative">
+    <div className="py-12 sm:py-20 space-y-14 sm:space-y-16 relative">
       {/* Page Header */}
       <Container size="narrow">
         <div className="text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-surface border border-border text-primary shadow-sm">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-primary/10 border border-primary/20 text-primary shadow-xs">
             <Sparkles className="w-3.5 h-3.5 text-primary" />
             <span>Direct Client Consultation</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-text leading-[1.12]">
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-text leading-[1.1]">
             Start a Project with{' '}
             <span className="text-primary">PinnacleStride.</span>
           </h1>
-          <p className="text-[15px] sm:text-lg text-text-muted leading-relaxed max-w-xl mx-auto pt-1">
+          <p className="text-[15px] sm:text-lg text-text-muted leading-relaxed max-w-xl mx-auto">
             Tell us about your product vision, web platform, or custom engineering initiative. We will provide an honest project assessment and structured scope proposal.
           </p>
         </div>
@@ -75,69 +75,72 @@ export default function ContactPage() {
             </Suspense>
           </div>
 
-          <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
-            <div className="p-6 sm:p-7 rounded-2xl bg-surface/80 backdrop-blur-md border border-border space-y-5 shadow-sm">
-              <div className="flex items-center gap-2 pb-2 border-b border-border">
-                <ShieldCheck className="w-4 h-4 text-primary" />
-                <h2 className="text-sm font-bold text-text uppercase tracking-wider font-mono">
-                  What Happens Next?
-                </h2>
+          <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-24">
+            <Card hoverEffect={false} className="p-6 sm:p-7 space-y-5">
+              <div className="flex items-center justify-between pb-3 border-b border-border">
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-primary" />
+                  <h2 className="text-xs font-bold text-text uppercase tracking-wider font-mono">
+                    What Happens Next?
+                  </h2>
+                </div>
+                <span className="text-[11px] font-mono text-text-subtle">2-day SLA</span>
               </div>
 
-              <div className="space-y-4">
+              <div className="relative space-y-5 before:content-[''] before:absolute before:left-[13px] before:top-3 before:bottom-3 before:w-px before:bg-border">
                 {steps.map((s) => (
-                  <div key={s.num} className="flex items-start gap-3 text-sm">
-                    <span className="w-6 h-6 rounded-lg bg-primary/10 border border-primary/25 text-primary font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                  <div key={s.num} className="relative flex items-start gap-3.5 text-sm">
+                    <span className="relative z-10 w-7 h-7 rounded-lg bg-surface border border-primary/35 text-primary font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
                       {s.num}
                     </span>
-                    <div className="space-y-0.5">
-                      <div className="font-semibold text-text">{s.title}</div>
-                      <div className="text-text-muted leading-relaxed text-xs">{s.desc}</div>
+                    <div className="space-y-1">
+                      <div className="font-semibold text-text text-sm">{s.title}</div>
+                      <div className="text-text-muted leading-relaxed text-xs sm:text-[13px]">{s.desc}</div>
                     </div>
                   </div>
                 ))}
               </div>
 
               <div className="pt-4 border-t border-border space-y-1.5">
-                <div className="flex items-center gap-1.5 text-sm font-semibold text-text">
-                  <CheckCircle2 className="w-4 h-4 text-success" />
-                  <span>Honest Project Assessment:</span>
+                <div className="flex items-center gap-2 text-sm font-semibold text-text">
+                  <CheckCircle2 className="w-4 h-4 text-success shrink-0" />
+                  <span>Honest Project Assessment</span>
                 </div>
-                <p className="text-xs text-text-muted leading-relaxed">
+                <p className="text-xs sm:text-[13px] text-text-muted leading-relaxed">
                   We review your requirements honestly, evaluate the technical possibilities, identify potential challenges, and suggest a practical approach.
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-border space-y-1 text-xs text-text-muted">
-                <div className="flex items-center gap-1.5 font-medium text-text">
-                  <Lock className="w-3.5 h-3.5 text-primary" />
+              <div className="pt-3 border-t border-border space-y-1.5">
+                <div className="flex items-center gap-2 text-sm font-semibold text-text">
+                  <Lock className="w-4 h-4 text-primary shrink-0" />
                   <span>Strict Confidentiality</span>
                 </div>
-                <p className="text-xs text-text-subtle leading-relaxed">
+                <p className="text-xs sm:text-[13px] text-text-subtle leading-relaxed">
                   Your project specifications, concepts, and IP remain strictly private. Mutual NDAs are available upon request.
                 </p>
               </div>
 
               <div className="pt-4 border-t border-border space-y-2">
-                <div className="text-xs font-mono uppercase tracking-wider text-text-subtle font-semibold">
+                <div className="text-[11px] font-mono uppercase tracking-wider text-text-subtle font-semibold">
                   Direct Contact
                 </div>
                 <div className="flex items-center gap-2 text-sm text-text font-mono">
-                  <Mail className="w-4 h-4 text-primary" />
+                  <Mail className="w-4 h-4 text-primary shrink-0" />
                   <a
                     href="mailto:hello@pinnaclestride.com"
-                    className="hover:text-primary transition-colors underline underline-offset-2"
+                    className="hover:text-primary transition-colors underline underline-offset-4"
                   >
                     hello@pinnaclestride.com
                   </a>
                 </div>
               </div>
-            </div>
+            </Card>
 
-            <div className="p-4 rounded-xl bg-bg-subtle border border-border text-sm text-text-muted flex items-start gap-3">
+            <div className="p-4 sm:p-5 rounded-2xl bg-bg-subtle/90 border border-border text-sm text-text-muted flex items-start gap-3">
               <ShieldCheck className="w-4 h-4 text-success shrink-0 mt-0.5" />
-              <div>
-                <span className="font-medium text-text">Our Scoping Promise: </span>
+              <div className="text-xs sm:text-[13px] leading-relaxed">
+                <span className="font-semibold text-text">Our Scoping Promise: </span>
                 We never take on projects outside our core engineering competencies or promise delivery timelines we cannot guarantee.
               </div>
             </div>

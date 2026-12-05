@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Button, Input, Textarea, FormField } from '@ps/ui';
+import { Button, Input, Textarea, FormField, Card } from '@ps/ui';
 import {
   inquirySchema,
   InquiryInput,
@@ -10,13 +10,12 @@ import {
   ServiceTypeEnum,
   ServiceTypeLabels,
   BudgetRange,
-  BudgetRangeEnum,
   BudgetRangeLabels,
   TimelineOption,
   TimelineOptionEnum,
   TimelineOptionLabels,
 } from '@ps/schemas';
-import { CheckCircle2, AlertCircle, ArrowRight, ShieldCheck, Send, Sparkles, HelpCircle } from 'lucide-react';
+import { CheckCircle2, AlertCircle, Send, Sparkles } from 'lucide-react';
 
 export const ContactForm: React.FC = () => {
   const searchParams = useSearchParams();
@@ -65,7 +64,6 @@ export const ContactForm: React.FC = () => {
     e.preventDefault();
     setApiError(null);
 
-    // Manual check for initial neutral placeholders
     const newErrors: Record<string, string> = {};
     if (!formData.serviceType) {
       newErrors.serviceType = 'Please select a service category';
@@ -129,7 +127,7 @@ export const ContactForm: React.FC = () => {
 
   if (isSuccess) {
     return (
-      <div className="p-8 sm:p-12 rounded-2xl bg-surface/85 backdrop-blur-md border border-border text-center space-y-5 shadow-md animate-panel-in">
+      <Card hoverEffect={false} className="p-8 sm:p-12 text-center space-y-5 shadow-md animate-panel-in">
         <div className="w-14 h-14 rounded-2xl bg-success/10 border border-success/25 text-success flex items-center justify-center mx-auto">
           <CheckCircle2 className="w-7 h-7" />
         </div>
@@ -142,7 +140,7 @@ export const ContactForm: React.FC = () => {
           </p>
         </div>
 
-        <div className="p-4 rounded-xl bg-bg border border-border text-xs font-mono text-text-muted max-w-sm mx-auto space-y-1 text-left">
+        <div className="p-4 rounded-xl bg-bg-subtle border border-border text-xs font-mono text-text-muted max-w-sm mx-auto space-y-1.5 text-left">
           <div>Service: <span className="text-text font-semibold">{formData.serviceType ? ServiceTypeLabels[formData.serviceType] : 'Selected Service'}</span></div>
           <div>Budget: <span className="text-primary font-semibold">{formData.budgetRange ? BudgetRangeLabels[formData.budgetRange] : 'Indicative'}</span></div>
         </div>
@@ -170,7 +168,7 @@ export const ContactForm: React.FC = () => {
             Submit Another Project Inquiry
           </Button>
         </div>
-      </div>
+      </Card>
     );
   }
 
@@ -178,10 +176,20 @@ export const ContactForm: React.FC = () => {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="p-6 sm:p-10 rounded-2xl bg-surface/85 backdrop-blur-md border border-border/90 shadow-sm space-y-6"
+      className="p-6 sm:p-9 rounded-2xl bg-surface/95 border border-border shadow-[inset_0_1px_0_0_rgb(var(--text-rgb)/0.05),var(--shadow-md)] space-y-6"
     >
+      <div className="pb-4 border-b border-border/80 flex items-center justify-between">
+        <div>
+          <h2 className="text-base font-bold text-text">Project Brief</h2>
+          <p className="text-xs text-text-subtle mt-0.5">Fields marked with * are required.</p>
+        </div>
+        <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-bg-subtle border border-border text-text-muted">
+          Direct to Engineering
+        </span>
+      </div>
+
       {apiError && (
-        <div role="alert" className="p-3.5 rounded-xl bg-danger/10 border border-danger/25 text-danger text-xs flex items-center gap-2.5">
+        <div role="alert" className="p-3.5 rounded-xl bg-danger/10 border border-danger/25 text-danger text-xs sm:text-sm flex items-center gap-2.5">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{apiError}</span>
         </div>
@@ -260,21 +268,21 @@ export const ContactForm: React.FC = () => {
         )}
       </FormField>
 
-      {/* 3. Service Scope Integrated Dropdown (Replaces large radio buttons) */}
+      {/* 3. Service Scope Integrated Dropdown */}
       <div className="space-y-1.5">
-        <label htmlFor="serviceType-select" className="text-xs font-medium text-text flex items-center justify-between">
+        <label htmlFor="serviceType-select" className="text-xs font-medium text-text-muted flex items-center justify-between">
           <span className="flex items-center gap-1">
             Service Scope <span className="text-danger font-mono" aria-hidden="true">*</span>
           </span>
-          <span className="text-[10px] font-mono text-text-subtle">Integrated Category</span>
+          <span className="text-[11px] font-mono text-text-subtle">Integrated Category</span>
         </label>
         <select
           id="serviceType-select"
           name="serviceType"
           value={formData.serviceType || ''}
           onChange={(e) => handleChange('serviceType', e.target.value as ServiceType)}
-          className={`w-full h-10 px-3 rounded-xl text-xs bg-surface text-text border transition-colors focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer font-sans ${
-            errors.serviceType ? 'border-danger ring-1 ring-danger/30' : 'border-border-control'
+          className={`w-full h-10 px-3.5 rounded-xl text-sm bg-bg-subtle/70 text-text border transition-colors hover:border-text-subtle/50 focus:bg-surface focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary cursor-pointer font-sans ${
+            errors.serviceType ? 'border-danger focus:ring-danger/25 focus:border-danger' : 'border-border-control'
           }`}
           required
         >
@@ -304,7 +312,7 @@ export const ContactForm: React.FC = () => {
               Tell us about the technology or solution you have in mind <span className="text-danger font-mono" aria-hidden="true">*</span>
             </label>
           </div>
-          <p className="text-[11px] text-text-muted leading-relaxed">
+          <p className="text-xs text-text-muted leading-relaxed">
             Describe emerging technologies, platforms, or custom architectures you want us to explore, build, or implement—even if they are not listed in our standard offerings.
           </p>
           <Textarea
@@ -326,27 +334,25 @@ export const ContactForm: React.FC = () => {
         </div>
       )}
 
-      {/* 4. Indicative Budget Dropdown (Starting at ₹1,000–₹5,000) & Target Timeline */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {/* Indicative Budget Dropdown */}
+      {/* 4. Indicative Budget Dropdown & Target Timeline */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
         <div className="space-y-1.5">
-          <label htmlFor="budgetRange-select" className="text-xs font-medium text-text flex items-center justify-between">
-            <span className="flex items-center gap-1">
-              Indicative Budget <span className="text-danger font-mono" aria-hidden="true">*</span>
-            </span>
+          <label htmlFor="budgetRange-select" className="text-xs font-medium text-text-muted flex items-center gap-1 h-4">
+            <span>Indicative Budget</span>
+            <span className="text-danger font-mono" aria-hidden="true">*</span>
           </label>
           <select
             id="budgetRange-select"
             name="budgetRange"
             value={formData.budgetRange || ''}
             onChange={(e) => handleChange('budgetRange', e.target.value as BudgetRange)}
-            className={`w-full h-10 px-3 rounded-xl text-xs bg-surface text-text border transition-colors focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer font-sans ${
-              errors.budgetRange ? 'border-danger ring-1 ring-danger/30' : 'border-border-control'
+            className={`w-full h-10 px-3.5 rounded-xl text-sm bg-bg-subtle/70 text-text border transition-colors hover:border-text-subtle/50 focus:bg-surface focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary cursor-pointer font-sans ${
+              errors.budgetRange ? 'border-danger focus:ring-danger/25 focus:border-danger' : 'border-border-control'
             }`}
             required
           >
             <option value="" disabled>
-              Select your indicative budget...
+              Select budget...
             </option>
             <option value="RANGE_1K_5K">₹1,000 – ₹5,000</option>
             <option value="RANGE_5K_10K">₹5,001 – ₹10,000</option>
@@ -366,17 +372,16 @@ export const ContactForm: React.FC = () => {
           )}
         </div>
 
-        {/* Target Timeline Dropdown */}
         <div className="space-y-1.5">
-          <label htmlFor="timeline-select" className="text-xs font-medium text-text">
-            Target Timeline
+          <label htmlFor="timeline-select" className="text-xs font-medium text-text-muted flex items-center gap-1 h-4">
+            <span>Target Timeline</span>
           </label>
           <select
             id="timeline-select"
             name="timeline"
             value={formData.timeline || 'FLEXIBLE'}
             onChange={(e) => handleChange('timeline', e.target.value as TimelineOption)}
-            className="w-full h-10 px-3 rounded-xl text-xs bg-surface text-text border border-border-control focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer font-sans"
+            className="w-full h-10 px-3.5 rounded-xl text-sm bg-bg-subtle/70 text-text border border-border-control transition-colors hover:border-text-subtle/50 focus:bg-surface focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary cursor-pointer font-sans"
           >
             {TimelineOptionEnum.options.map((t) => (
               <option key={t} value={t}>
@@ -410,18 +415,18 @@ export const ContactForm: React.FC = () => {
       </FormField>
 
       {/* 6. Privacy Consent Checkbox */}
-      <div className="space-y-1 pt-1">
+      <div className="space-y-1.5 pt-1">
         <label className="flex items-start gap-2.5 cursor-pointer">
           <input
             type="checkbox"
             name="consent"
             checked={formData.consent || false}
             onChange={(e) => handleChange('consent', e.target.checked)}
-            className="w-4 h-4 mt-0.5 rounded accent-primary focus:ring-primary"
+            className="w-4 h-4 mt-0.5 rounded accent-primary focus:ring-primary shrink-0"
             required
           />
-          <span className="text-[11px] text-text-muted leading-relaxed">
-            I agree to the processing of my contact information to receive an honest project proposal in accordance with PinnacleStride's{' '}
+          <span className="text-xs text-text-muted leading-relaxed">
+            I agree to the processing of my contact information to receive an honest project proposal in accordance with PinnacleStride&apos;s{' '}
             <a href="/privacy" target="_blank" className="text-text underline hover:text-primary">
               Privacy Policy
             </a>.
@@ -439,13 +444,13 @@ export const ContactForm: React.FC = () => {
       <div className="pt-2">
         <Button
           type="submit"
-          size="md"
+          size="lg"
           variant="cosmic"
           isLoading={isSubmitting}
-          className="w-full text-xs"
+          className="w-full"
         >
-          Submit Project Inquiry
-          <Send className="w-3.5 h-3.5 ml-1.5" />
+          <span>Submit Project Inquiry</span>
+          <Send className="w-4 h-4" />
         </Button>
       </div>
     </form>

@@ -65,11 +65,12 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       <input
         ref={ref}
         className={cn(
-          'w-full h-9 px-3 rounded-lg text-xs transition-colors',
-          'bg-surface text-text border border-border-control',
+          'w-full h-10 px-3.5 rounded-xl text-sm transition-colors',
+          'bg-bg-subtle/70 text-text border border-border-control',
           'placeholder:text-text-subtle/75',
-          'focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary',
-          error && 'border-danger focus:ring-danger focus:border-danger',
+          'hover:border-text-subtle/50',
+          'focus:outline-none focus:bg-surface focus:ring-2 focus:ring-primary/25 focus:border-primary',
+          error && 'border-danger focus:ring-danger/25 focus:border-danger',
           className
         )}
         {...props}
@@ -89,11 +90,12 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       <textarea
         ref={ref}
         className={cn(
-          'w-full p-3 rounded-lg text-xs transition-colors resize-y min-h-[100px]',
-          'bg-surface text-text border border-border-control',
+          'w-full p-3.5 rounded-xl text-sm transition-colors resize-y min-h-[112px]',
+          'bg-bg-subtle/70 text-text border border-border-control',
           'placeholder:text-text-subtle/75',
-          'focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary',
-          error && 'border-danger focus:ring-danger focus:border-danger',
+          'hover:border-text-subtle/50',
+          'focus:outline-none focus:bg-surface focus:ring-2 focus:ring-primary/25 focus:border-primary',
+          error && 'border-danger focus:ring-danger/25 focus:border-danger',
           className
         )}
         {...props}
@@ -113,10 +115,11 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
       <select
         ref={ref}
         className={cn(
-          'w-full h-9 px-3 rounded-lg text-xs transition-colors appearance-none cursor-pointer',
-          'bg-surface text-text border border-border',
-          'focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary',
-          error && 'border-danger focus:ring-danger focus:border-danger',
+          'w-full h-10 px-3.5 rounded-xl text-sm transition-colors cursor-pointer',
+          'bg-bg-subtle/70 text-text border border-border-control',
+          'hover:border-text-subtle/50',
+          'focus:outline-none focus:bg-surface focus:ring-2 focus:ring-primary/25 focus:border-primary',
+          error && 'border-danger focus:ring-danger/25 focus:border-danger',
           className
         )}
         {...props}

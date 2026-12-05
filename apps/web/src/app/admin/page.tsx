@@ -14,10 +14,7 @@ import {
   Search,
   CheckCircle,
   MessageSquare,
-  Clock,
   Send,
-  User,
-  Building,
   RefreshCw,
   Mail,
   Copy,
@@ -25,9 +22,12 @@ import {
   TrendingUp,
   Inbox,
   AlertCircle,
-  ChevronRight,
-  Filter,
+  Lock,
+  Eye,
+  EyeOff,
+  ArrowLeft,
 } from 'lucide-react';
+import Link from 'next/link';
 
 interface InquiryRecord {
   id: string;
@@ -55,6 +55,7 @@ export default function AdminInquiriesPage() {
   const [authToken, setAuthToken] = useState<string | null>(null);
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loginError, setLoginError] = useState<string | null>(null);
   const [isSigningIn, setIsSigningIn] = useState(false);
   const [fetchError, setFetchError] = useState<string | null>(null);
@@ -273,27 +274,30 @@ export default function AdminInquiriesPage() {
 
   if (authRequired) {
     return (
-      <div className="max-w-md mx-auto mt-12 p-6 sm:p-8 rounded-2xl border border-border bg-surface shadow-md space-y-5">
-        <div className="space-y-1">
+      <div className="max-w-md mx-auto mt-8 sm:mt-14 p-6 sm:p-8 rounded-2xl border border-border bg-surface shadow-[inset_0_1px_0_0_rgb(var(--text-rgb)/0.05),var(--shadow-lg)] space-y-6">
+        <div className="space-y-2">
+          <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/25 text-primary flex items-center justify-center mb-3">
+            <Lock className="w-5 h-5" />
+          </div>
           <div className="text-xs font-mono uppercase tracking-wider text-primary font-semibold">
             Restricted Access
           </div>
-          <h1 className="text-xl font-bold text-text">Staff Portal Sign In</h1>
-          <p className="text-xs text-text-muted leading-relaxed">
+          <h1 className="text-2xl font-bold text-text tracking-tight">Staff Portal Sign In</h1>
+          <p className="text-sm text-text-muted leading-relaxed">
             Authenticate to view or triage client inquiries.
           </p>
         </div>
 
         {loginError && (
-          <div role="alert" className="p-3 rounded-lg bg-danger/10 border border-danger/25 text-danger text-xs flex items-center gap-2">
+          <div role="alert" className="p-3.5 rounded-xl bg-danger/10 border border-danger/25 text-danger text-xs sm:text-sm flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{loginError}</span>
           </div>
         )}
 
         <form onSubmit={handleLogin} className="space-y-4">
-          <div className="space-y-1">
-            <label htmlFor="admin-email" className="text-xs font-medium text-text">
+          <div className="space-y-1.5">
+            <label htmlFor="admin-email" className="text-xs font-medium text-text-muted">
               Email
             </label>
             <input
@@ -302,29 +306,49 @@ export default function AdminInquiriesPage() {
               required
               value={loginEmail}
               onChange={(e) => setLoginEmail(e.target.value)}
-              className="w-full h-10 px-3 rounded-lg text-xs bg-bg border border-border-control text-text focus:outline-none focus:ring-1 focus:ring-primary"
+              className="w-full h-10 px-3.5 rounded-xl text-sm bg-bg-subtle/70 border border-border-control text-text placeholder:text-text-subtle focus:bg-surface focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary"
               placeholder="owner@pinnaclestride.com"
             />
           </div>
 
-          <div className="space-y-1">
-            <label htmlFor="admin-password" className="text-xs font-medium text-text">
+          <div className="space-y-1.5">
+            <label htmlFor="admin-password" className="text-xs font-medium text-text-muted">
               Password
             </label>
-            <input
-              id="admin-password"
-              type="password"
-              required
-              value={loginPassword}
-              onChange={(e) => setLoginPassword(e.target.value)}
-              className="w-full h-10 px-3 rounded-lg text-xs bg-bg border border-border-control text-text focus:outline-none focus:ring-1 focus:ring-primary"
-            />
+            <div className="relative">
+              <input
+                id="admin-password"
+                type={showPassword ? 'text' : 'password'}
+                required
+                value={loginPassword}
+                onChange={(e) => setLoginPassword(e.target.value)}
+                className="w-full h-10 pl-3.5 pr-10 rounded-xl text-sm bg-bg-subtle/70 border border-border-control text-text focus:bg-surface focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-text-subtle hover:text-text"
+              >
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
           </div>
 
           <Button type="submit" size="md" variant="cosmic" isLoading={isSigningIn} className="w-full">
             Sign In
           </Button>
         </form>
+
+        <div className="pt-3 border-t border-border text-center">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-xs font-mono text-text-subtle hover:text-text transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to PinnacleStride Public Site</span>
+          </Link>
+        </div>
       </div>
     );
   }
@@ -446,7 +470,7 @@ export default function AdminInquiriesPage() {
             <span>Sorted by Recent</span>
           </div>
 
-          <div className="space-y-1.5 max-h-[640px] overflow-y-auto pr-1">
+          <div className="space-y-2 max-h-[640px] overflow-y-auto pr-1">
             {filteredInquiries.map((iq) => {
               const isSelected = selectedInquiry?.id === iq.id;
               const dateStr = new Date(iq.createdAt).toLocaleDateString(undefined, {
@@ -455,21 +479,22 @@ export default function AdminInquiriesPage() {
               });
 
               return (
-                <div
+                <button
                   key={iq.id}
+                  type="button"
                   onClick={() => setSelectedInquiry(iq)}
-                  className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
+                  className={`w-full text-left p-4 rounded-xl border cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                     isSelected
-                      ? 'border-primary/80 bg-surface shadow-xs ring-1 ring-primary/40'
-                      : 'border-border bg-surface/60 hover:bg-surface hover:border-text-subtle/30'
+                      ? 'border-primary/80 bg-surface shadow-sm ring-1 ring-primary/35'
+                      : 'border-border bg-surface/65 hover:bg-surface hover:border-text-subtle/40'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-1.5">
                     <div className="flex items-center gap-2">
-                      <div className="w-6 h-6 rounded-full bg-surface-hover border border-border text-[11px] font-semibold text-text flex items-center justify-center">
+                      <div className="w-6 h-6 rounded-full bg-surface-hover border border-border text-[11px] font-semibold text-text flex items-center justify-center shrink-0">
                         {iq.fullName[0]}
                       </div>
-                      <span className="font-medium text-xs text-text truncate max-w-[140px]">
+                      <span className="font-semibold text-xs text-text truncate max-w-[160px]">
                         {iq.fullName}
                       </span>
                     </div>
@@ -501,11 +526,11 @@ export default function AdminInquiriesPage() {
                     {iq.message}
                   </p>
 
-                  <div className="mt-2 pt-2 border-t border-border/40 flex items-center justify-between text-[10px] font-mono text-text-subtle">
+                  <div className="mt-2.5 pt-2 border-t border-border/50 flex items-center justify-between text-[10px] font-mono text-text-subtle">
                     <span>{BudgetRangeLabels[iq.budget as keyof typeof BudgetRangeLabels] || iq.budget}</span>
                     <span>{dateStr}</span>
                   </div>
-                </div>
+                </button>
               );
             })}
 
@@ -558,7 +583,7 @@ export default function AdminInquiriesPage() {
                   <select
                     value={selectedInquiry.status}
                     onChange={(e) => handleStatusChange(e.target.value as InquiryStatus)}
-                    className="h-8 px-2.5 rounded-md bg-surface-hover border border-border text-xs font-mono font-medium text-text focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"
+                    className="h-8 px-2.5 rounded-lg bg-surface-hover border border-border-control text-xs font-mono font-medium text-text focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary cursor-pointer"
                   >
                     {InquiryStatusEnum.options.map((st) => (
                       <option key={st} value={st}>

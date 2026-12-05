@@ -22,11 +22,13 @@ const variantClasses: Record<ButtonVariant, string> = {
   primary:
     'bg-text text-bg hover:bg-text/90 shadow-sm border border-transparent font-medium',
   cosmic:
-    'bg-primary hover:bg-primary-hover text-primary-fg shadow-md border border-primary/40 font-medium',
+    'bg-primary hover:bg-primary-hover text-primary-fg border border-primary/45 font-medium ' +
+    'shadow-[inset_0_1px_0_0_rgba(255,255,255,0.22),0_6px_18px_-4px_rgb(var(--primary-rgb)/0.42)] ' +
+    'hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.28),0_10px_24px_-4px_rgb(var(--primary-rgb)/0.52)]',
   secondary:
-    'bg-surface hover:bg-surface-hover text-text border border-border-control shadow-xs hover:border-primary/60',
+    'bg-surface hover:bg-surface-hover text-text border border-border-control shadow-xs hover:border-primary/55',
   outline:
-    'bg-transparent border border-border-control text-text hover:bg-surface-hover hover:border-primary/60',
+    'bg-transparent border border-border-control text-text hover:bg-surface-hover hover:border-primary/55',
   ghost:
     'bg-transparent hover:bg-surface-hover text-text-muted hover:text-text',
   link:

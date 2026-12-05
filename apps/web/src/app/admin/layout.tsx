@@ -25,14 +25,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <div className="min-h-screen bg-bg text-text flex flex-col font-sans">
       {/* Sleek Top Bar (Linear / Raycast style) */}
-      <header className="h-12 border-b border-border bg-surface/80 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30">
-        <div className="flex items-center gap-4">
-          <Link href="/admin" className="focus-visible:ring-1 rounded">
+      <header className="h-14 border-b border-border bg-surface/90 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30">
+        <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+          <Link href="/admin" className="focus-visible:ring-1 rounded shrink-0">
             <Logo size="sm" showText={true} />
           </Link>
-          <div className="h-3.5 w-px bg-border" />
-          <div className="flex items-center gap-1.5 text-xs text-text-muted">
-            <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-surface-hover border border-border text-text">
+          <div className="h-3.5 w-px bg-border hidden sm:block" />
+          <div className="hidden sm:flex items-center gap-1.5 text-xs text-text-muted">
+            <span className="font-mono text-[11px] px-2 py-0.5 rounded-md bg-surface-hover border border-border text-text">
               control-plane
             </span>
             <span className="text-text-subtle">/</span>
@@ -40,21 +40,21 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </div>
         </div>
 
-        <div className="flex items-center gap-3 text-xs">
+        <div className="flex items-center gap-2.5 sm:gap-3 text-xs">
           <AdminApiStatus variant="badge" />
-          <ThemeToggle />
+          <ThemeToggle className="lg:min-w-0 lg:min-h-0 lg:h-9 lg:w-9 lg:px-0" />
           <div className="h-3.5 w-px bg-border hidden sm:block" />
           <Link
             href="/"
-            className="flex items-center gap-1 text-text-muted hover:text-text transition-colors text-xs"
+            className="flex items-center gap-1 text-text-muted hover:text-text transition-colors text-xs px-2 py-1 rounded-md hover:bg-surface-hover"
           >
             <span>Public Site</span>
             <ExternalLink className="w-3 h-3 opacity-60" />
           </Link>
-          <div className="h-3.5 w-px bg-border" />
-          <div className="flex items-center gap-1.5 text-xs font-mono text-text-muted">
+          <div className="h-3.5 w-px bg-border hidden md:block" />
+          <div className="hidden md:flex items-center gap-1.5 text-xs font-mono text-text-muted">
             <Shield className="w-3.5 h-3.5 text-primary" />
-            <span className="hidden md:inline">OWNER</span>
+            <span>OWNER</span>
           </div>
         </div>
       </header>
